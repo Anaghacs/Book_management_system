@@ -4,6 +4,7 @@ from django.utils import timezone
 from datetime import timedelta
 
 
+
 # Custom user
 class User(AbstractUser):
     ROLE_CHOICES = (
@@ -12,7 +13,6 @@ class User(AbstractUser):
         ('user', 'User'),
     )
     role = models.CharField(max_length=20, choices=ROLE_CHOICES, default='user')
-from django.db import models
 
 class Category(models.Model):
     CATEGORY_CHOICES = (

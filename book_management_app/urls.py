@@ -10,9 +10,11 @@ urlpatterns = [
     path('register/', views.register, name='register'),  # <- Must exist
     path('login/', views.user_login, name='login'),
     path('logout/', views.user_logout, name='logout'),
-    path('user/dashboard/', views.user_dashboard, name='user_dashboard'),
-    path('librarian/dashboard/', views.librarian_dashboard, name='librarian_dashboard'),
-    path('superadmin/dashboard/', views.superadmin_dashboard, name='superadmin_dashboard'),
+    path('books/category/', views.books_by_category, name='books_by_category'),  
+
+    # path('user/dashboard/', views.user_dashboard, name='user_dashboard'),
+    # path('librarian/dashboard/', views.librarian_dashboard, name='librarian_dashboard'),
+    # path('superadmin/dashboard/', views.superadmin_dashboard, name='superadmin_dashboard'),
 ]
 
     # Dashboards

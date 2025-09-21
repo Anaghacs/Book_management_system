@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}My Site{% endblock %}</title>
+    {% comment %} <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}"> {% endcomment %}
+</head>
+<body>
+
+{% if user.is_authenticated %}
+    {% if user.role == "admin" %}
+        {% include "admin_app/admin_navbar.html" %}
+    {% elif user.role == "user" %}
+        {% include "user_app/user_navbar.html" %}
+    {% elif user.role == "librarian" %}
+        {% include "librarian_app/librarian_navbar.html" %}
+    {% endif %}
+{% endif %}
+
+<div class="container mt-4">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

@@ -39,6 +39,10 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     'book_management_app',
+    'admin_app',
+    'user_app',
+
+    'django_crontab',
 ]
 
 MIDDLEWARE = [
@@ -125,3 +129,20 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 AUTH_USER_MODEL = 'book_management_app.User'
 
+# settings.py
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_HOST = "smtp.gmail.com"
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+
+EMAIL_HOST_USER = "anaghasasidharan38@gmail.com"
+EMAIL_HOST_PASSWORD = "snmtdijiretosyxr"  # your 16-character App Password without spaces
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+ADMIN_EMAIL = "kknidhin7@gmail.com"  # receiver email
+
+
+# Cron jobs configuration
+CRONJOBS = [
+    # Run the task every day at 9 AM
+    ('0 9 * * *', 'book_management_app.tasks.send_overdue_reminders'),
+]

@@ -3,6 +3,8 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import login, authenticate
 from django.contrib import messages
 from .models import User
+from book_management_app.models import *
+from django.contrib import messages
 
 def register(request):
     if request.method == 'POST':
@@ -33,11 +35,11 @@ def user_login(request):
         if user is not None:
             login(request, user)
             if user.is_superuser:
-                return redirect('/admin/')  # Superadmin goes to Django admin
+                return redirect('admin_app:dashboard') 
             elif user.role == 'librarian':
                 return redirect('librarian_dashboard')
             else:
-                return redirect('user_dashboard')
+                return redirect('user_app:dashboard')
         else:
             messages.error(request, 'Invalid username or password')
 
@@ -52,3 +54,25 @@ def user_logout(request):
 
 def home(request):
     return render(request, 'base.html')
+
+
+from django.contrib.auth.decorators import user_passes_test
+
+def is_allowed_role(user):
+    return user.is_authenticated and user.role in ['admin', 'librarian', 'user']
+
+@user_passes_test(is_allowed_role)
+def books_by_category(request):
+    categories = Category.objects.all()
+    selected_category_id = request.GET.get('category')
+
+    if selected_category_id:
+        books = Book.objects.filter(category_id=selected_category_id)
+    else:
+        books = Book.objects.all()
+
+    return render(request, 'common/books_by_category.html', {
+        'books': books,
+        'categories': categories,
+        'selected_category_id': selected_category_id,
+    })

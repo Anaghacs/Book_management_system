@@ -1,0 +1,17 @@
+{% extends "user_app/user_navbar.html" %}
+
+{% block title %}Purchase Book{% endblock %}
+
+{% block content %}
+<h2>Purchase Details</h2>
+
+<div class="card p-4 shadow-sm mb-3">
+    <p><strong>Username:</strong> {{ user.username }}</p>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p><strong>Book Name:</strong> {{ book.title }}</p>
+    <p><strong>Book Category:</strong> {{ book.category }}</p>
+    <p><strong>Author:</strong> {{ book.author }}</p>
+    
+</div>
+
+{% endblock %}
