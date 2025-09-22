@@ -56,6 +56,7 @@ class Purchase(models.Model):
     start_date = models.DateField(default=timezone.now)
     end_date = models.DateField(default=default_end_date)  # <- use named function
     delivered = models.BooleanField(default=False)
+    warning_sent = models.BooleanField(default=False)  # <-- new field
 
     def __str__(self):
         return f"{self.user.username} purchased {self.book.title}"

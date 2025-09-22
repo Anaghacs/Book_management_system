@@ -1,0 +1,37 @@
+{% extends 'admin_app/admin_navbar.html' %}
+
+{% block content %}
+<h2>Book Purchase Details</h2>
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>User</th>
+            <th>Book</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Delivered</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for purchase in purchases %}
+        <tr>
+            <td>{{ purchase.user.username }}</td>
+            <td>{{ purchase.book.title }}</td>
+            <td>{{ purchase.start_date }}</td>
+            <td>{{ purchase.end_date }}</td>
+            <td>
+                {% if purchase.delivered %}
+                    <span class="badge bg-success">Yes</span>
+                {% else %}
+                    <span class="badge bg-danger">No</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" class="text-center">No purchases found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

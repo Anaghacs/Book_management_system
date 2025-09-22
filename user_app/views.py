@@ -6,19 +6,13 @@ from book_management_app.models import *
 from django.core.mail import send_mail
 from django.conf import settings
 
+from django.utils import timezone
+from datetime import timedelta
+
 
 @login_required
 def dashboard(request):
     return render(request, 'user_app/dashboard.html')
-
-
-from django.core.mail import send_mail
-from django.conf import settings
-from django.utils import timezone
-from datetime import timedelta
-from django.shortcuts import render, get_object_or_404
-from django.contrib.auth.decorators import login_required
-from book_management_app.models import Book, Purchase
 
 @login_required
 def purchase_book(request, book_id):
@@ -67,3 +61,15 @@ def purchase_book(request, book_id):
         "user": user,
         "today": timezone.now().date(),
     })
+
+
+@login_required
+def purchase_books(request):
+    # Get purchases only for the logged-in user
+    purchases = Purchase.objects.filter(user=request.user).select_related('book').order_by('-start_date')
+    
+    context = {
+        'purchases': purchases
+    }
+    return render(request, 'user_app/book_purchase.html', context)
+

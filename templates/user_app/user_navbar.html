@@ -24,14 +24,10 @@
                             Books
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="registerDropdown">
-                            {% comment %} <li><a href="{% url 'admin_app:create_book' %}">Create Book</a></li> {% endcomment %}
-                             {% comment %} <li><a href="{% url 'admin_app:list_books' %}">List Books</a></li> {% endcomment %}
-                            {% comment %} <li><a class="dropdown-item" href="{% url 'admin_app:create_book' %}">Create Books Details</a></li> {% endcomment %}
-                            {% comment %} <li><a class="dropdown-item" href="{% url 'admin_app:list_books' %}">List Books Details</a></li> {% endcomment %}
-                            <li >
-                                <a class="dropdown-item" href="{% url 'books_by_category' %}">Categories</a>
+                          
+                            <li ><a class="dropdown-item" href="{% url 'books_by_category' %}">List Books</a></li>
+                            <li ><a class="dropdown-item" href="{% url 'user_app:purchase_books' %}">Purchase Books</a></li>
 
-                </li>
                     </ul>
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'login' %}">Logout</a>

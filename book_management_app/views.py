@@ -1,10 +1,11 @@
 # views.py
 from django.shortcuts import render, redirect
 from django.contrib.auth import login, authenticate
-from django.contrib import messages
 from .models import User
 from book_management_app.models import *
 from django.contrib import messages
+from django.contrib.auth.decorators import user_passes_test
+
 
 def register(request):
     if request.method == 'POST':
@@ -34,10 +35,11 @@ def user_login(request):
 
         if user is not None:
             login(request, user)
+            print(f"Logged in user: {user.username}, role: {user.role}")  # debug
             if user.is_superuser:
                 return redirect('admin_app:dashboard') 
             elif user.role == 'librarian':
-                return redirect('librarian_dashboard')
+                return redirect('librarian_app:dashboard')
             else:
                 return redirect('user_app:dashboard')
         else:
@@ -56,7 +58,6 @@ def home(request):
     return render(request, 'base.html')
 
 
-from django.contrib.auth.decorators import user_passes_test
 
 def is_allowed_role(user):
     return user.is_authenticated and user.role in ['admin', 'librarian', 'user']

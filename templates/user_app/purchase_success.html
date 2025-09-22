@@ -1,17 +1,19 @@
 {% extends "user_app/user_navbar.html" %}
 
-{% block title %}Purchase Book{% endblock %}
+{% block title %}Purchase Success{% endblock %}
 
 {% block content %}
-<h2>Purchase Details</h2>
+<h2>Purchase Successful!</h2>
 
 <div class="card p-4 shadow-sm mb-3">
-    <p><strong>Username:</strong> {{ user.username }}</p>
-    <p><strong>Email:</strong> {{ user.email }}</p>
-    <p><strong>Book Name:</strong> {{ book.title }}</p>
-    <p><strong>Book Category:</strong> {{ book.category }}</p>
-    <p><strong>Author:</strong> {{ book.author }}</p>
-    
+    <p><strong>Username:</strong> {{ purchase.user.username }}</p>
+    <p><strong>Email:</strong> {{ purchase.user.email }}</p>
+    <p><strong>Book Name:</strong> {{ purchase.book.title }}</p>
+    <p><strong>Category:</strong> {{ purchase.book.category }}</p>
+    <p><strong>Author:</strong> {{ purchase.book.author }}</p>
+    <p><strong>Start Date:</strong> {{ purchase.start_date }}</p>
+    <p><strong>Delivery Date:</strong> {{ purchase.end_date }}</p>
 </div>
 
+<a href="{% url 'books_by_category' %}" class="btn btn-primary">Back to Books</a>
 {% endblock %}

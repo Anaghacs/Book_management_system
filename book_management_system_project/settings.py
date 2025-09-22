@@ -41,8 +41,14 @@ INSTALLED_APPS = [
     'book_management_app',
     'admin_app',
     'user_app',
+    'librarian_app',  
 
     'django_crontab',
+    
+    'rest_framework',
+
+    'rest_framework.authtoken',  # this enables Token model
+
 ]
 
 MIDDLEWARE = [
@@ -146,3 +152,15 @@ CRONJOBS = [
     # Run the task every day at 9 AM
     ('0 9 * * *', 'book_management_app.tasks.send_overdue_reminders'),
 ]
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.TokenAuthentication',  # add this
+        'rest_framework.authentication.SessionAuthentication',
+        'rest_framework.authentication.BasicAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',
+    ],
+}
+

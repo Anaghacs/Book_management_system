@@ -20,14 +20,10 @@ from django.urls import include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    # Add other app URLs here
-    path('', include('book_management_app.urls')),  # Include app URLs
+    path('', include('book_management_app.urls')),  
 
     # Role-based apps
     path('user/', include(('user_app.urls', 'user_app'), namespace='user_app')),
-    path('superadmin/', include(('admin_app.urls', 'admin_app'), namespace='admin_app')),  # your custom admin dashboard  # ✅ namespace registered
-    # path('user/', include('user_app.urls')),
-    # path('librarian/', include('librarian_app.urls')),
-    # path('admin-panel/', include('admin_app.urls')),
-    path('superadmin/', include('admin_app.urls')),  # your custom superadmin dashboard
+    path('superadmin/', include(('admin_app.urls', 'admin_app'), namespace='admin_app')), 
+    path('librarian/', include('librarian_app.urls', namespace='librarian_app')),
 ]
